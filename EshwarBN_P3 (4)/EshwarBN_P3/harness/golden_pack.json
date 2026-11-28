@@ -1,0 +1,2501 @@
+[
+ {
+  "name": "adversarial-0",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 3400
+ },
+ {
+  "name": "adversarial-1",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 2500,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 1250,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 4250
+ },
+ {
+  "name": "adversarial-2",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 3000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 1500,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 5100
+ },
+ {
+  "name": "adversarial-3",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 3500,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 1750,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 5950
+ },
+ {
+  "name": "adversarial-4",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 4000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 2000,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 6800
+ },
+ {
+  "name": "adversarial-5",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 4500,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 2250,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 7650
+ },
+ {
+  "name": "adversarial-6",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 5000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 2500,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 8500
+ },
+ {
+  "name": "adversarial-7",
+  "rules": [
+   {
+    "id": "X",
+    "type": "bogo",
+    "priority": 9,
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   },
+   {
+    "id": "Y",
+    "type": "pct_off",
+    "priority": 1,
+    "percent": 40,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "category": "top",
+     "unit_price": 5500,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "category": "hat",
+     "unit_price": 2750,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 9350
+ },
+ {
+  "name": "random-0",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 0,
+    "type": "bogo",
+    "buy": {
+     "sku": "a",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R3",
+    "priority": 3,
+    "group": "g2",
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 3598
+ },
+ {
+  "name": "random-1",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 2,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "group": "g1",
+    "type": "fixed_off",
+    "target": {
+     "category": "x"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "group": "g2",
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 15
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 0
+ },
+ {
+  "name": "random-2",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 2
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 25
+   },
+   {
+    "id": "R2",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 400
+   },
+   {
+    "id": "R3",
+    "priority": 3,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R4",
+    "priority": 3,
+    "group": "g1",
+    "type": "pct_off",
+    "target": {
+     "category": "y"
+    },
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 2500,
+     "qty": 1
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 2
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 3000
+ },
+ {
+  "name": "random-3",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "type": "pct_off",
+    "target": {
+     "sku": "b"
+    },
+    "percent": 25
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "group": "g2",
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 900
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1000,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 300
+ },
+ {
+  "name": "random-4",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 0,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "group": "g2",
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 50
+   },
+   {
+    "id": "R2",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "sku": "a"
+    },
+    "amount": 400
+   },
+   {
+    "id": "R3",
+    "priority": 3,
+    "type": "fixed_off",
+    "target": {
+     "category": "x"
+    },
+    "amount": 400
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 999
+ },
+ {
+  "name": "random-5",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "group": "g2",
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R2",
+    "priority": 3,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R3",
+    "priority": 1,
+    "group": "g1",
+    "type": "pct_off",
+    "target": {
+     "sku": "b"
+    },
+    "percent": 50
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 2500,
+     "qty": 2
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1000,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 3300
+ },
+ {
+  "name": "random-6",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "sku": "c"
+    },
+    "amount": 400
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "group": "g2",
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 1
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 2
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 3
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 6028
+ },
+ {
+  "name": "random-7",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "type": "bogo",
+    "buy": {
+     "sku": "a",
+     "qty": 2
+    },
+    "get": {
+     "sku": "a",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "R3",
+    "priority": 3,
+    "group": "g1",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1000,
+     "qty": 1
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 3000
+ },
+ {
+  "name": "random-8",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 2,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R2",
+    "priority": 3,
+    "type": "fixed_off",
+    "target": {
+     "sku": "c"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R3",
+    "priority": 2,
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "a",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 300,
+     "qty": 1
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 2500,
+     "qty": 3
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 3900
+ },
+ {
+  "name": "random-9",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 2,
+    "group": "g1",
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 50
+   },
+   {
+    "id": "R1",
+    "priority": 2,
+    "type": "pct_off",
+    "target": {
+     "sku": "b"
+    },
+    "percent": 10
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 1
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 2500,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 3600
+ },
+ {
+  "name": "random-10",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R2",
+    "priority": 0,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 15
+   },
+   {
+    "id": "R3",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 2500,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 3350
+ },
+ {
+  "name": "random-11",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "group": "g1",
+    "type": "bogo",
+    "buy": {
+     "sku": "a",
+     "qty": 1
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 1
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 25
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 3
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 3
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 500,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 2625
+ },
+ {
+  "name": "random-12",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 2,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "type": "fixed_off",
+    "target": {
+     "sku": "a"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R3",
+    "priority": 0,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 1
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 3956
+ },
+ {
+  "name": "random-13",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 2,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 100
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 300,
+     "qty": 2
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 2500,
+     "qty": 3
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 8800
+ },
+ {
+  "name": "random-14",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 2,
+    "group": "g1",
+    "type": "fixed_off",
+    "target": {
+     "sku": "b"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "group": "g2",
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 40
+   },
+   {
+    "id": "R3",
+    "priority": 2,
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 1
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 3
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 300,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 4898
+ },
+ {
+  "name": "random-15",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 100
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 400
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R3",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 25
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 3
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 1
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 300,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 4183
+ },
+ {
+  "name": "random-16",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "type": "fixed_off",
+    "target": {
+     "category": "x"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R2",
+    "priority": 0,
+    "group": "g2",
+    "type": "fixed_off",
+    "target": {
+     "sku": "c"
+    },
+    "amount": 900
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 2500,
+     "qty": 1
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 2
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 5196
+ },
+ {
+  "name": "random-17",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 15
+   },
+   {
+    "id": "R1",
+    "priority": 2,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 25
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 3499
+ },
+ {
+  "name": "random-18",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "fixed_off",
+    "target": {
+     "sku": "b"
+    },
+    "amount": 400
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 40
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R3",
+    "priority": 0,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 800
+ },
+ {
+  "name": "random-19",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "R1",
+    "priority": 2,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 40
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 3
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 9594
+ },
+ {
+  "name": "random-20",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "group": "g2",
+    "type": "fixed_off",
+    "target": {
+     "sku": "b"
+    },
+    "amount": 400
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R3",
+    "priority": 2,
+    "group": "g1",
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 3
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 3
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 300,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 10497
+ },
+ {
+  "name": "random-21",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "group": "g2",
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 25
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "group": "g1",
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "group": "g1",
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R3",
+    "priority": 1,
+    "type": "bogo",
+    "buy": {
+     "sku": "a",
+     "qty": 1
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R4",
+    "priority": 3,
+    "type": "pct_off",
+    "target": {
+     "category": "y"
+    },
+    "percent": 15
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 300,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 500,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 950
+ },
+ {
+  "name": "random-22",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "group": "g1",
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 2
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 2198
+ },
+ {
+  "name": "random-23",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 100
+   },
+   {
+    "id": "R1",
+    "priority": 2,
+    "group": "g2",
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "a"
+    },
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 3
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 3
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 300,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 8697
+ },
+ {
+  "name": "random-24",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 50
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "group": "g2",
+    "type": "fixed_off",
+    "target": {
+     "sku": "c"
+    },
+    "amount": 100
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "type": "bogo",
+    "buy": {
+     "sku": "b",
+     "qty": 2
+    },
+    "get": {
+     "sku": "b",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R3",
+    "priority": 1,
+    "type": "bogo",
+    "buy": {
+     "sku": "a",
+     "qty": 1
+    },
+    "get": {
+     "sku": "a",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R4",
+    "priority": 2,
+    "group": "g1",
+    "type": "fixed_off",
+    "target": {
+     "sku": "c"
+    },
+    "amount": 100
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 500
+ },
+ {
+  "name": "random-25",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 50
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 1
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 3
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 4999
+ },
+ {
+  "name": "random-26",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "a"
+    },
+    "percent": 50
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "category": "x"
+    },
+    "amount": 100
+   },
+   {
+    "id": "R2",
+    "priority": 3,
+    "type": "pct_off",
+    "target": {
+     "category": "y"
+    },
+    "percent": 25
+   },
+   {
+    "id": "R3",
+    "priority": 3,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "R4",
+    "priority": 0,
+    "type": "pct_off",
+    "target": {
+     "sku": "b"
+    },
+    "percent": 25
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1999,
+     "qty": 3
+    }
+   ]
+  },
+  "expected_total": 2997
+ },
+ {
+  "name": "random-27",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 2,
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 100
+   },
+   {
+    "id": "R1",
+    "priority": 3,
+    "type": "fixed_off",
+    "target": {
+     "category": "x"
+    },
+    "amount": 100
+   },
+   {
+    "id": "R2",
+    "priority": 0,
+    "type": "fixed_off",
+    "target": {
+     "sku": "b"
+    },
+    "amount": 900
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 300,
+     "qty": 2
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 300,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 400
+ },
+ {
+  "name": "random-28",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 3,
+    "group": "g1",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R2",
+    "priority": 2,
+    "group": "g2",
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "c",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "R3",
+    "priority": 3,
+    "group": "g2",
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 50
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 1
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 1999,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 2998
+ },
+ {
+  "name": "random-29",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 0,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   },
+   {
+    "id": "R1",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "a"
+    },
+    "percent": 15
+   },
+   {
+    "id": "R2",
+    "priority": 0,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "c",
+      "qty": 1
+     }
+    ],
+    "price": 800
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 2500,
+     "qty": 2
+    },
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 2500,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 1600
+ },
+ {
+  "name": "random-30",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "category": "x"
+    },
+    "percent": 25
+   },
+   {
+    "id": "R1",
+    "priority": 2,
+    "group": "g1",
+    "type": "fixed_off",
+    "target": {
+     "category": "y"
+    },
+    "amount": 900
+   },
+   {
+    "id": "R2",
+    "priority": 3,
+    "group": "g2",
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 25
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 3000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 500,
+     "qty": 1
+    },
+    {
+     "sku": "a",
+     "category": "x",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ]
+  },
+  "expected_total": 750
+ },
+ {
+  "name": "random-31",
+  "rules": [
+   {
+    "id": "R0",
+    "priority": 1,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "b",
+      "qty": 1
+     },
+     {
+      "sku": "a",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   },
+   {
+    "id": "R1",
+    "priority": 0,
+    "type": "bogo",
+    "buy": {
+     "sku": "c",
+     "qty": 1
+    },
+    "get": {
+     "sku": "c",
+     "qty": 1
+    }
+   },
+   {
+    "id": "R2",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 50
+   },
+   {
+    "id": "R3",
+    "priority": 0,
+    "type": "bundle",
+    "items": [
+     {
+      "sku": "a",
+      "qty": 1
+     },
+     {
+      "sku": "b",
+      "qty": 1
+     }
+    ],
+    "price": 1500
+   },
+   {
+    "id": "R4",
+    "priority": 1,
+    "type": "pct_off",
+    "target": {
+     "sku": "c"
+    },
+    "percent": 50
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "b",
+     "category": "x",
+     "unit_price": 500,
+     "qty": 2
+    },
+    {
+     "sku": "c",
+     "category": "y",
+     "unit_price": 500,
+     "qty": 2
+    }
+   ]
+  },
+  "expected_total": 1500
+ }
+]

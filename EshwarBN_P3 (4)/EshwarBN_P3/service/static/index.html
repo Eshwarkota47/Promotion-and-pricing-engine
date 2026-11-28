@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Engine Console</title>
+<style>
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --ink:#14213d; --muted:#6b7694; --line:#e3e8f3;
+  --brand:#4f46e5; --brand2:#06b6d4; --good:#059669; --goodbg:#d1fae5; --bad:#b45309; --badbg:#fef3c7;
+  --warn:#dc2626; --chip:#eef0fb; --shadow:0 10px 30px rgba(31,41,90,.08); color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --panel:#141b34; --ink:#e8ecfb; --muted:#8e9bc4; --line:#27325a;
+  --brand:#8b8cff; --brand2:#22d3ee; --good:#34d399; --goodbg:#0f3d34; --bad:#fbbf24; --badbg:#3a2f0b;
+  --warn:#f87171; --chip:#1c2547; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#312e81,#4f46e5 45%,#06b6d4);color:#fff;padding:22px 28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;letter-spacing:.2px} header p{margin:2px 0 0;opacity:.85;font-size:13px}
+.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px}
+.grow{flex:1} .pill{background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:600;transition:transform .08s,box-shadow .15s,opacity .15s}
+button:active{transform:translateY(1px)} button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.35)}
+.btn.alt{background:var(--chip);color:var(--ink);box-shadow:none} .btn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.btn.sm{padding:5px 10px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(340px,1fr) minmax(380px,1.15fr);gap:20px;padding:22px 28px;max-width:1300px;margin:auto}
+main>section{min-width:0}            /* let grid children shrink instead of growing to their widest table */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:600px){
+  #cartTable thead{display:none}
+  #lines tr{display:grid;grid-template-columns:1fr 1fr 40px;grid-template-areas:"sku cat x" "price qty x";gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+  #lines td{border:0;padding:0} #lines td:nth-child(1){grid-area:sku} #lines td:nth-child(2){grid-area:cat}
+  #lines td:nth-child(3){grid-area:price} #lines td:nth-child(4){grid-area:qty} #lines td:nth-child(5){grid-area:x;align-self:center}
+  #lines input{width:100%!important;min-width:0}
+  #resTable .lbl{display:none} #resTable{font-size:13px} #resTable td,#resTable th{padding:6px 3px} #resTable .btn{padding:4px 7px}
+}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:14px}
+  header{padding:16px 14px} .card{padding:14px} .total{font-size:38px} .toast{left:12px}}
+#toast{max-width:calc(100vw - 36px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:20px}
+.card h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px} .card .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--brand);color:#fff;font-size:13px}
+textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:210px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);border-color:transparent}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px} th{color:var(--muted);font-weight:600;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line)} td input{padding:6px 8px;min-width:64px} td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.x{background:none;color:var(--muted);padding:4px 8px} .x:hover{color:var(--warn)}
+.hero{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.total{font-size:46px;font-weight:800;letter-spacing:-1px;background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.strike{color:var(--muted);text-decoration:line-through;font-size:18px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip);margin:2px 4px 2px 0}
+.chip.good{background:var(--goodbg);color:var(--good)} .chip.bad{background:var(--badbg);color:var(--bad)} .chip.warn{background:var(--badbg);color:var(--warn)}
+.banner{border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--goodbg);color:var(--good);font-weight:600}
+.banner.neutral{background:var(--chip);color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:6px} .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .5s}
+.trace li{margin:6px 0;list-style:none} .trace ul{padding:0;margin:6px 0}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-top:14px}
+code,.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+#toast{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:9}
+.t{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);max-width:360px;animation:in .2s}
+.t.err{background:var(--warn);color:#fff} @keyframes in{from{transform:translateY(8px);opacity:0}}
+.empty{color:var(--muted);text-align:center;padding:36px 10px}
+.flex{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🏷️</div>
+  <div><h1>Promotion &amp; Pricing Engine</h1><p>Best-price stacking · exact money · versioned, replayable quotes</p></div>
+  <div class="grow"></div>
+  <span class="pill" id="ver">ruleset: —</span>
+  <button class="btn ghost sm" id="theme" title="Toggle theme">🌓</button>
+</header>
+
+<main>
+<section>
+  <div class="card">
+    <h2><span class="num">1</span> Rule set</h2>
+    <p class="sub">Marketing publishes JSON; the engine compiles it once per version. Try a preset.</p>
+    <select id="preset"></select>
+    <div class="row" style="margin-top:10px"><textarea id="rules" spellcheck="false"></textarea></div>
+    <div class="row">
+      <button class="btn" id="publish">Publish new version</button>
+      <button class="btn alt" id="simulate" title="Reprice recent quotes under these draft rules">Simulate on recent quotes</button>
+    </div>
+    <div id="simOut" class="sub" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> Cart</h2>
+    <p class="sub">Prices are in minor units (cents). 2000 = $20.00.</p>
+    <div class="scroll"><table id="cartTable"><thead><tr><th>SKU</th><th>Category</th><th class="r">Price</th><th class="r">Qty</th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
+    <div class="row"><button class="btn alt sm" id="addLine">+ Add line</button></div>
+    <div class="row">
+      <div style="flex:1;min-width:140px"><label class="sub">Customer ID</label><input id="cust" placeholder="optional, e.g. alice"></div>
+      <div style="width:130px"><label class="sub">Visit # this month</label><input id="visits" type="number" min="0" placeholder="—"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="price">💰 Get best price</button>
+      <label class="flex sub" style="align-items:center;margin:0"><input type="checkbox" id="explain" style="width:auto"> why-not explanations</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" id="result"><div class="empty">Publish a rule set, build a cart and press <b>Get best price</b>.</div></div>
+</section>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const money = n => (n < 0 ? "-" : "") + "$" + (Math.abs(n) / 100).toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lastQuote = null;
+
+const PRESETS = {
+  "Greedy trap (buy 2 shirts get a cap free vs 40% off shirts)": {
+    rules: [
+      {id:"X", type:"bogo", priority:9, buy:{sku:"shirt", qty:2}, get:{sku:"cap", qty:1}},
+      {id:"Y", type:"pct_off", priority:1, percent:40, target:{sku:"shirt"}}],
+    cart: [{sku:"shirt", category:"tops", unit_price:2000, qty:2}, {sku:"cap", category:"hats", unit_price:1000, qty:1}]},
+  "Exclusivity group (10% vs 15%, only one may apply)": {
+    rules: [
+      {id:"P", type:"pct_off", percent:10, group:"seasonal", target:{sku:"jacket"}},
+      {id:"Q", type:"pct_off", percent:15, group:"seasonal", target:{sku:"jacket"}}],
+    cart: [{sku:"jacket", category:"outer", unit_price:8000, qty:1}]},
+  "Spend threshold trap (skip a discount to keep 25% off)": {
+    rules: [
+      {id:"SAVE1100", type:"fixed_off", amount:1100, target:{sku:"tv"}},
+      {id:"OVER50", type:"order_threshold", min_spend:5000, percent:25}],
+    cart: [{sku:"tv", category:"tech", unit_price:6000, qty:1}]},
+  "Bundle + percent off": {
+    rules: [
+      {id:"PCT", type:"pct_off", priority:9, percent:30, target:{sku:"a"}},
+      {id:"BUNDLE", type:"bundle", priority:1, items:[{sku:"a", qty:1},{sku:"b", qty:1}], price:1500}],
+    cart: [{sku:"a", category:"", unit_price:1000, qty:2}, {sku:"b", category:"", unit_price:1000, qty:1}]},
+  "Welcome offer (once per customer / 30 days)": {
+    rules: [
+      {id:"WELCOME", type:"pct_off", percent:50, target:{sku:"shirt"}, once_per_customer_days:30},
+      {id:"BASE", type:"pct_off", percent:10, target:{sku:"shirt"}}],
+    cart: [{sku:"shirt", category:"tops", unit_price:2000, qty:1}], customer:"alice"},
+  "Exact spread (10.00 over three lines)": {
+    rules: [{id:"TENOFF", type:"order_threshold", min_spend:0, amount:1000}],
+    cart: [{sku:"a", category:"", unit_price:1000, qty:1},{sku:"b", category:"", unit_price:1000, qty:1},{sku:"c", category:"", unit_price:1000, qty:1}]},
+};
+
+function toast(msg, err) {
+  const t = document.createElement("div"); t.className = "t" + (err ? " err" : ""); t.textContent = msg;
+  $("#toast").appendChild(t); setTimeout(() => t.remove(), err ? 6000 : 3200);
+}
+async function api(method, path, body) {
+  const r = await fetch(path, {method, headers: {"Content-Type": "application/json"}, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Request failed (" + r.status + ")");
+  return j;
+}
+async function refreshVersion() {
+  try { const j = await api("GET", "/rulesets/current");
+    $("#ver").textContent = j.version === null ? "ruleset: none yet" : "ruleset: v" + j.version + " · " + j.hash.slice(0, 8); }
+  catch { $("#ver").textContent = "ruleset: unavailable"; }
+}
+
+/* ---- cart editor ---- */
+function addLine(l = {sku: "", category: "", unit_price: 1000, qty: 1}) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input class="sku" placeholder="SKU" aria-label="SKU" value="${esc(l.sku)}"></td><td><input class="cat" placeholder="Category" aria-label="Category" value="${esc(l.category || "")}"></td>
+    <td><input class="price r" type="number" min="0" inputmode="numeric" placeholder="Price (cents)" aria-label="Unit price in minor units" value="${l.unit_price}"></td><td><input class="qty r" type="number" min="1" inputmode="numeric" placeholder="Qty" aria-label="Quantity" value="${l.qty}" style="width:70px"></td>
+    <td><button class="x" title="Remove line" aria-label="Remove line">✕</button></td>`;
+  tr.querySelector(".x").onclick = () => tr.remove();
+  $("#lines").appendChild(tr);
+}
+const readCart = () => ({lines: [...document.querySelectorAll("#lines tr")].map(tr => ({
+  sku: tr.querySelector(".sku").value.trim(), category: tr.querySelector(".cat").value.trim(),
+  unit_price: parseInt(tr.querySelector(".price").value || "0", 10), qty: parseInt(tr.querySelector(".qty").value || "0", 10)}))});
+
+function loadPreset(name) {
+  const p = PRESETS[name];
+  $("#rules").value = JSON.stringify(p.rules, null, 2);
+  $("#lines").innerHTML = ""; p.cart.forEach(addLine);
+  $("#cust").value = p.customer || ""; $("#visits").value = "";
+}
+
+/* ---- actions ---- */
+function parseRules() { try { return JSON.parse($("#rules").value); } catch (e) { throw new Error("Rules are not valid JSON: " + e.message); } }
+
+$("#publish").onclick = async () => {
+  try { const j = await api("POST", "/rulesets", {rules: parseRules()}); toast("Published v" + j.version + " (atomic)"); refreshVersion(); }
+  catch (e) { toast(e.message, true); }
+};
+$("#simulate").onclick = async () => {
+  try {
+    const j = await api("POST", "/simulate", {rules: parseRules(), limit: 500});
+    $("#simOut").innerHTML = `<b>${j.quotes}</b> recent quotes · old <b>${money(j.old_total)}</b> → new <b>${money(j.new_total)}</b> · ` +
+      `<span class="chip ${j.delta <= 0 ? "good" : "warn"}">${j.delta <= 0 ? "" : "+"}${money(j.delta)}</span> · ${j.changed.length} changed`;
+  } catch (e) { toast(e.message, true); }
+};
+$("#addLine").onclick = () => addLine();
+$("#price").onclick = async () => {
+  try {
+    const v = $("#visits").value, c = $("#cust").value.trim();
+    const q = await api("POST", "/quotes", {cart: readCart(), customer_id: c || null,
+      visits_this_month: v === "" ? null : parseInt(v, 10), explain: $("#explain").checked, compare: true});
+    lastQuote = q; render(q);
+  } catch (e) { toast(e.message, true); }
+};
+$("#theme").onclick = () => {
+  const d = document.documentElement, dark = d.dataset.theme === "dark";
+  d.dataset.theme = dark ? "light" : "dark"; localStorage.setItem("theme", d.dataset.theme);
+};
+
+async function act(kind) {
+  if (!lastQuote) return;
+  try {
+    if (kind === "replay") {
+      const j = await api("GET", `/quotes/${lastQuote.quote_id}/replay`);
+      toast(j.match ? `Replay under v${j.version} matches: ${money(j.replayed_total)} ✔` : "Replay MISMATCH", !j.match);
+    } else if (kind === "redeem") {
+      const j = await api("POST", `/quotes/${lastQuote.quote_id}/redeem`);
+      toast(j.claimed.length ? "Offer reserved: " + j.claimed.join(", ") : "No once-per-customer offer in this quote");
+      if (j.repriced) { toast("Someone else holds the offer — repriced without it", true); lastQuote = {...lastQuote, ...j}; render(lastQuote); }
+    } else if (kind === "confirm") {
+      const j = await api("POST", `/quotes/${lastQuote.quote_id}/confirm`); toast(j.committed ? "Order confirmed — offer locked for 30 days" : "Nothing to confirm (hold expired?)", !j.committed);
+    } else if (kind === "abandon") {
+      const j = await api("POST", `/quotes/${lastQuote.quote_id}/abandon`); toast(j.released ? "Offer released" : "Nothing to release");
+    }
+  } catch (e) { toast(e.message, true); }
+}
+async function refund(i) {
+  try { const j = await api("GET", `/quotes/${lastQuote.quote_id}/lines/${i}/refund`);
+    toast(`Returning line ${i + 1} refunds ${money(j.refund)} (carried ${money(j.discount_carried)} of discount)`); }
+  catch (e) { toast(e.message, true); }
+}
+
+/* ---- rendering ---- */
+function render(q) {
+  const tr = q.trace, saved = q.discount, pctSaved = q.subtotal ? Math.round(saved * 100 / q.subtotal) : 0;
+  let banner = `<div class="banner neutral">No promotion applies to this cart.</div>`;
+  if (q.greedy_total !== undefined && q.greedy_total > q.total)
+    banner = `<div class="banner">🧠 A naive greedy engine would charge <b>${money(q.greedy_total)}</b>. The exact search saves the customer <b>${money(q.greedy_total - q.total)}</b> more.</div>`;
+  else if (saved > 0)
+    banner = `<div class="banner">✅ Best possible price. Greedy would have found the same total (${money(q.greedy_total ?? q.total)}).</div>`;
+
+  const lines = q.lines.map((l, i) => `<tr><td>${esc(l.sku)} × ${l.qty}</td><td class="r">${money(l.gross)}</td>
+    <td class="r" title="item ${money(l.item_discount)} + order ${money(l.order_discount)}">${l.item_discount + l.order_discount ? "−" + money(l.item_discount + l.order_discount) : "—"}</td>
+    <td class="r"><b>${money(l.net)}</b></td><td class="r"><button class="btn alt sm" onclick="refund(${i})" title="Refund for returning this line" aria-label="Return this line">↩<span class="lbl"> Return</span></button></td></tr>`).join("");
+
+  const applied = tr.applied.map(a => `<li><span class="chip good">${esc(a.rule)}</span> −${money(a.saving)} on <span class="mono">${a.units.map(esc).join(", ")}</span>${a.free ? " · free: <span class='mono'>" + a.free.map(esc).join(", ") + "</span>" : ""}</li>`).join("")
+    + tr.order_level.map(a => `<li><span class="chip good">${esc(a.rule)}</span> order-level −${money(a.saving)} spread as <span class="mono">[${a.line_allocation.join(", ")}]</span> minor units</li>`).join("");
+  const rejected = tr.rejected.map(r => `<li><span class="chip bad">${esc(r.rule)}</span> ${esc(r.reason)}${r.worse_by !== undefined ? ` · forcing it costs <b>${money(r.worse_by)}</b> more` : ""}</li>`).join("");
+
+  $("#result").innerHTML = `
+    <h2><span class="num">3</span> Quote <span class="mono" style="color:var(--muted);font-weight:500">${esc(q.quote_id)}</span></h2>
+    <div class="hero"><div class="total">${money(q.total)}</div>
+      ${saved ? `<div class="strike">${money(q.subtotal)}</div><span class="chip good">you save ${money(saved)} (${pctSaved}%)</span>` : ""}</div>
+    <div class="bar"><i style="width:${100 - pctSaved}%"></i></div>
+    ${banner}
+    <div class="flex"><span class="chip">ruleset v${q.version}</span>
+      <span class="chip ${tr.exact ? "good" : "warn"}">${tr.exact ? "✔ proven optimal" : "⚠ budget hit — greedy fallback"}</span>
+      <span class="chip">${tr.search_nodes} search node${tr.search_nodes === 1 ? "" : "s"}</span><span class="chip mono">hash ${esc(tr.hash.slice(0, 8))}</span></div>
+    <div class="k">Line allocation (sums exactly to the discount)</div>
+    <div class="scroll"><table id="resTable"><thead><tr><th>Line</th><th class="r">Gross</th><th class="r">Discount</th><th class="r">Net</th><th></th></tr></thead><tbody>${lines}</tbody></table></div>
+    <div class="trace"><div class="k">Applied</div><ul>${applied || "<li class='sub'>none</li>"}</ul>
+      <div class="k">Rejected, and why</div><ul>${rejected || "<li class='sub'>none</li>"}</ul></div>
+    <div class="row">
+      <button class="btn alt sm" onclick="act('replay')">↻ Replay under stored version</button>
+      <button class="btn alt sm" onclick="act('redeem')">🔒 Redeem offer</button>
+      <button class="btn alt sm" onclick="act('confirm')">✔ Confirm order</button>
+      <button class="btn alt sm" onclick="act('abandon')">✕ Abandon</button>
+    </div>`;
+}
+
+document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const sel = $("#preset"); Object.keys(PRESETS).forEach(n => sel.add(new Option(n, n)));
+sel.onchange = () => loadPreset(sel.value);
+loadPreset(sel.value); refreshVersion();
+</script>
+</body>
+</html>

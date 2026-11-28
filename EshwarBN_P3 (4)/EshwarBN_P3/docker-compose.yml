@@ -1,0 +1,23 @@
+# Two replicas of the same stateless service sharing one SQLite (WAL) volume.
+services:
+  app1: &app
+    build: .
+    ports: ["8001:8000"]
+    volumes: ["pricing-data:/data"]
+    environment:
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}   # worker processes per replica; set to the core count
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app2:
+    <<: *app
+    ports: ["8002:8000"]
+  harness:            # docker compose run --rm harness
+    build: .
+    profiles: ["tools"]
+    depends_on: {app1: {condition: service_healthy}, app2: {condition: service_healthy}}
+    command: ["python", "harness/run_harness.py", "http://app1:8000", "http://app2:8000", "15", "200"]
+volumes:
+  pricing-data:
